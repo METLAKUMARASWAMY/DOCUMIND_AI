@@ -1,0 +1,28 @@
+DOCUMIND AI — REFERENCE-STRUCTURE REPORT
+Updated 29 November 2026
+
+Current files
+Y23_CSE_107_DocuMindAI_FinalReport.pdf — verified 57-page print copy.
+Y23_CSE_107_DocuMindAI_FinalReport.docx — editable source.
+evidence_manifest.csv — selected sources and report hashes.
+
+Structure follows the supplied final.pdf
+1–9: covers, declaration, certificate, acknowledgement, abstract, project overview, contribution and individual AI-disclosure records.
+10–12: contents including numbered subsections.
+13: figures. 14: tables. 15: abbreviations.
+16 onward: ten chapters, references, project evidence references and three consolidated appendices.
+Continuous Arabic page numbers; centred chapter titles; sequential figure/table numbers; captions beneath tables; Liberation Serif typography matching the reference.
+The report contains DocuMind's own implementation, measurements and screenshots. The other team's audio/video implementation and results were not imported.
+
+Checks
+57 pages, strictly below 60; 143 verified index page fields; 9 figures; 26 captioned tables.
+No empty or short spill pages; A4 and margins checked; separate records for all three members preserved.
+Previous versions and expanded supporting appendices remain archived under source/before_reference_rebuild/.
+
+Before institutional submission
+Confirm individual work attribution and development-time AI-tool use; obtain the required guide, student and examiner verification and signatures. Complete the research diary, review records, similarity process and applicable licence/SBOM checks. Run the final demonstration in its intended environment and retain its evidence. Report preparation used historical execution records, not a fresh full-stack test.
+
+Rebuild
+Run source/build_report.py, export through LibreOffice, run source/cache_reference_pages.py, then rebuild/export once more to populate actual page references. Run source/validate_package.py. Recheck pagination after edits or font substitution.
+
+Originality-focused revision: declaration, certificate and acknowledgement rewritten in fresh prose; repeated running header removed from group and individual reports. Required names, identifiers, template headings and references remain. Technical findings and citations are unchanged. No institutional similarity-checker score was obtained, and no zero-similarity guarantee is made.

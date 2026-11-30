@@ -55,6 +55,8 @@ from app.services.vision.approval_policy import (
     ApprovalPolicyViolation,
     ReviewDecisionValidationError,
 )
+from app.services.vision.entity_explore import explore_suppliers
+from app.services.vision.procurement import case_view
 from app.workers.vision_tasks import dispatch_vision_job
 
 router = APIRouter(tags=["documind-vision-ai-aliases"])
@@ -383,6 +385,21 @@ async def alias_list_vision_reviews(
     )
 
 
+@router.get("/procurement/{invoice_id}")
+def procurement_case(
+    invoice_id: str,
+    version: int | None = Query(default=None, ge=1),
+    user: AuthUser = Depends(require_user),
+) -> dict:
+    try:
+        finding = case_view(vision_ai_service, user.tenant_id, invoice_id, version)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Procurement finding not found") from exc
+    if finding is None:
+        raise HTTPException(status_code=404, detail="Procurement finding not found")
+    return _envelope(finding)
+
+
 @router.get("/reviews/{review_id}")
 async def alias_vision_review_detail(
     review_id: str,
@@ -390,9 +407,14 @@ async def alias_vision_review_detail(
 ) -> dict:
     review = _review_or_404(review_id, user.tenant_id)
     document = _document_or_404(review.document_id, user.tenant_id)
+    finding = case_view(vision_ai_service, user.tenant_id, document.document_id)
     return _envelope(
         {
             "review": review.model_dump(mode="json"),
+            "procurement_case": (
+                {"invoice_id": document.document_id, "version": finding["version"]}
+                if finding else None
+            ),
             "document": document.model_dump(mode="json"),
             "approval_policy": vision_ai_service.approval_policy_for_review(
                 review_id,
@@ -578,6 +600,23 @@ async def alias_vision_graph_for_document(
 ) -> dict:
     document = _document_or_404(document_id, user.tenant_id)
     return _envelope(document.graph.model_dump(mode="json"), document.case_id)
+
+
+@router.get("/graph/suppliers")
+def explore_supplier_graph(
+    q: str = Query(default="", max_length=160),
+    supplier: str | None = Query(default=None, max_length=160),
+    order: str | None = Query(default=None, max_length=160),
+    page: int = Query(default=1, ge=1),
+    user: AuthUser = Depends(require_user),
+) -> dict:
+    try:
+        result = explore_suppliers(
+            vision_ai_service.list_documents(user.tenant_id), q, supplier, order, page
+        )
+    except ValueError as exc:
+        raise HTTPException(404, detail=str(exc)) from exc
+    return _envelope(result)
 
 
 @router.get("/graph/entity/{entity_id}")
@@ -995,6 +1034,15 @@ def _review_decision(
         except ValueError as exc:
             raise HTTPException(status_code=401, detail=str(exc)) from exc
     try:
+        existing = _review_or_404(review_id, user.tenant_id)
+        finding = case_view(vision_ai_service, user.tenant_id, existing.document_id)
+        if decision_request.procurement_finding_version is not None and (
+            not finding or decision_request.procurement_finding_version != finding["version"]
+        ):
+            raise HTTPException(409, "The finding changed. Reopen the case before deciding.")
+        metadata = _request_metadata(http_request)
+        if finding:
+            metadata["procurement_finding_version"] = finding["version"]
         review = vision_ai_service.record_review_decision(
             review_id,
             decision=decision,
@@ -1002,7 +1050,7 @@ def _review_decision(
             actor=user.email,
             actor_role=user.role,
             tenant_id=user.tenant_id,
-            request_metadata=_request_metadata(http_request),
+            request_metadata=metadata,
             reauthentication_payload=reauthentication_payload,
         )
     except ApprovalPolicyViolation as exc:

@@ -27,6 +27,8 @@ from app.models.vision import (
     VisionDocumentRecord,
     VisionProcessingStatus,
 )
+from app.services.vision.procurement import FLAG_QUESTION, case_view
+from app.services.vision.query_router import normalize_field_question
 from app.services.vision.service_parts.constants import (
     CLARIFICATION_OPTIONS,
     LOGGER,
@@ -53,7 +55,7 @@ class AnsweringMixin:
             resolved_tenant,
             resolved_user,
         )
-        question = request.question.strip()
+        question = normalize_field_question(request.question.strip())
         query_type = self.query_router.route(question)
 
         pending = dict(conversation.pending_clarification)
@@ -234,6 +236,37 @@ class AnsweringMixin:
             )
 
         resolved_tenant = tenant_id or documents[0].tenant_id
+        if len(documents) == 1 and FLAG_QUESTION.fullmatch(question):
+            finding = case_view(self, resolved_tenant, documents[0].document_id)
+            if finding:
+                if finding["state"] == "open":
+                    answer = (
+                        f'{finding["billed"]} {finding["unit"]} billed and '
+                        f'{finding["received"]} documented as received. '
+                        f'{finding["excess"]} billed units exceed documented receipts, '
+                        f'with {finding["currency"]} {finding["exposure"]} pre-tax exposure.'
+                    )
+                elif finding["state"] == "cleared":
+                    answer = "The current billed quantity does not exceed documented receipts."
+                else:
+                    answer = "The case needs review. " + " ".join(finding["issues"])
+                response = VisionAskResponse(
+                    answer=answer,
+                    answer_status="supported" if finding["state"] != "needs_review" else "partially_supported",
+                    query_type=query_type,
+                    citations=[VisionAskCitation(**row) for row in finding["rows"]],
+                    reasoning_summary=finding["formula"] or "",
+                    requires_review=finding["state"] != "cleared",
+                    retriever="local-procurement-findings",
+                    retrieval_path="procurement_case",
+                    procurement_case={
+                        "invoice_id": finding["invoice_id"], "version": finding["version"],
+                    },
+                )
+                return self._finish_ask(
+                    request, response, documents, effective_scope, conversation, started_at,
+                    question, tenant_id,
+                )
         for document in documents:
             self.retrieval_index.upsert_document(document.document_id, document.evidence_chunks)
         handlers = {
@@ -742,7 +775,7 @@ class AnsweringMixin:
                     "context": {
                         "component": "grounded_generator",
                         "generator": generator.adapter_id,
-                        "error": f"{type(exc).__name__}: {exc}",
+                        "error_type": type(exc).__name__,
                     }
                 },
             )

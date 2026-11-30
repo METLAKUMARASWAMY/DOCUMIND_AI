@@ -34,6 +34,9 @@ const FinanceNarrativesPage = lazy(() =>
 const GraphExplorerPage = lazy(() =>
   import("./pages/GraphExplorerPage").then((module) => ({ default: module.GraphExplorerPage })),
 );
+const ProcurementCasePage = lazy(() =>
+  import("./pages/ProcurementCasePage").then((module) => ({ default: module.ProcurementCasePage })),
+);
 const ModelLabPage = lazy(() =>
   import("./pages/ModelLabPage").then((module) => ({ default: module.ModelLabPage })),
 );
@@ -84,6 +87,7 @@ export default function App() {
             <Route path="/reviews/:reviewId" element={<ReviewWorkspacePage />} />
             <Route path="/ask" element={<AskDocumentsPage />} />
             <Route path="/graph" element={<GraphExplorerPage />} />
+            <Route path="/graph/case/:invoiceId" element={<ProcurementCasePage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/narratives" element={<FinanceNarrativesPage />} />
             <Route path="/reports" element={<ReportsPage />} />

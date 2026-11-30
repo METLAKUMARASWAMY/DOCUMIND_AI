@@ -1,0 +1,5 @@
+PURCHASE ORDER
+Supplier: Indigo Parts Limited
+Supplier ID: SUP-174
+Purchase Order Number: PO-8172
+Item: AX-100 | Quantity: 100 | Unit: units | Unit price: INR 1000

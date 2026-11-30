@@ -127,6 +127,16 @@ export function AskDocumentsPage() {
                     <Typography variant="body2" color="text.secondary">
                       {turn.response.reasoning_summary}
                     </Typography>
+                    {turn.response.procurement_case ? (
+                      <Button
+                        onClick={() => {
+                          const { invoice_id, version } = turn.response.procurement_case!;
+                          navigate(`/graph/case/${invoice_id}?version=${version}`);
+                        }}
+                      >
+                        View evidence path
+                      </Button>
+                    ) : null}
                     <DegradationNotice degradations={turn.response.degradations} />
                     {turn.response.calculation_trace ? (
                       <Box className="calculation-trace" aria-label="Calculation trace">

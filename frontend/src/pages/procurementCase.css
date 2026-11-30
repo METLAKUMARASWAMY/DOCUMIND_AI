@@ -1,0 +1,142 @@
+.procurement-history,
+.procurement-totals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.procurement-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.procurement-graph,
+.procurement-inspector {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.procurement-inspector {
+  background: var(--surface, #fff);
+  border: 1px solid #94a3b866;
+  border-radius: 0.75rem;
+}
+
+.procurement-totals {
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #94a3b866;
+}
+
+.procurement-totals strong {
+  font-size: 1.25rem;
+  margin-right: 0.2rem;
+}
+
+.procurement-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.procurement-relationships {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.procurement-edge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.procurement-node {
+  border: 1px solid #94a3b880;
+  border-radius: 0.55rem;
+  padding: 0.6rem;
+}
+
+.procurement-edge .procurement-link {
+  justify-content: space-between;
+  gap: 0.25rem;
+  text-align: left;
+  text-transform: none;
+  line-height: 1.4;
+}
+
+.procurement-link > span {
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.procurement-edge-target {
+  display: none;
+  font-size: 0.8rem;
+}
+
+.procurement-graph .procurement-finding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-transform: none;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.procurement-finding.open {
+  color: #863710;
+  background: #fff4e4;
+  border-color: #a65124;
+}
+
+.procurement-finding.cleared {
+  color: #155941;
+  background: #e6f7ef;
+  border-color: #26816b;
+}
+
+.procurement-source,
+.procurement-formula {
+  padding: 0.7rem;
+  margin: 0;
+  background: #94a3b81a;
+  border-radius: 0.4rem;
+}
+
+.procurement-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.procurement-list li + li {
+  margin-top: 0.55rem;
+}
+
+@media (max-width: 800px) {
+  .procurement-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .procurement-flow,
+  .procurement-edge {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .procurement-edge-target {
+    display: inline;
+  }
+
+  .procurement-inspector {
+    max-height: 78dvh;
+    overflow: auto;
+  }
+}

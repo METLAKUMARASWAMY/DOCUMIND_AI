@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { expect, request as playwrightRequest, test, type Page } from "@playwright/test";
 import { resolve } from "node:path";
 
@@ -127,7 +128,7 @@ test("repaired workspaces are connected, readable, and responsive", async ({ pag
   await expect(page.getByText(/Opened from answer citation/)).toBeVisible();
   await capture(page, "citation-source-navigation.png");
 
-  await page.goto("/graph");
+  await page.goto("/graph?mode=document");
   await expect(page.getByRole("heading", { name: "Knowledge graph" })).toBeVisible();
   await page.getByLabel("Document graph").click();
   await page.getByRole("option", { name: "documind-demo-invoice.txt" }).click();
@@ -183,3 +184,51 @@ async function capture(page: Page, filename: string) {
     fullPage: true,
   });
 }
+
+test("reviewer uploads, asks, opens the cited page and records a decision", async ({ page }) => {
+  const filename = `pilot-supply-invoice-${randomUUID().slice(0, 8)}.txt`;
+  await page.goto("/login");
+  await page.getByLabel("Work email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Document operations" })).toBeVisible();
+
+  await page.goto("/upload");
+  await page.getByLabel("Choose documents to upload").setInputFiles({
+    name: filename,
+    mimeType: "text/plain",
+    buffer: Buffer.from(
+      "Invoice INV-PILOT-82\nSupplier: Cedar Components\nPayment Terms: Net 45 days\n" +
+        "Subtotal: INR 1000.00\nTax: INR 180.00\nTotal Amount: INR 1180.00\n",
+    ),
+  });
+  await page.getByRole("checkbox", { name: "Signature required" }).check();
+  await page.getByRole("button", { name: "Start processing" }).click();
+  await expect(page.getByRole("link", { name: "Open document" })).toBeVisible({ timeout: 30_000 });
+
+  await page.goto("/ask");
+  await page.getByLabel("Scope", { exact: true }).click();
+  await page.getByRole("option", { name: "Current document", exact: true }).click();
+  await page.getByLabel("Document", { exact: true }).click();
+  await page.getByRole("option", { name: filename, exact: true }).click();
+  await page
+    .getByPlaceholder("Ask a question about your documents")
+    .fill("How many days does the purchaser have to pay the invoice?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  const citation = page.locator(".citation-row").filter({ hasText: "Payment Terms: Net 45 days" });
+  await expect(citation).toBeVisible();
+  await citation.click();
+  await expect(page.getByText(/Opened from answer citation/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: filename })).toBeVisible();
+
+  await page.getByRole("link", { name: "Open review" }).click();
+  await page.getByLabel("Reviewer comments").fill("Required signature is absent from the source.");
+  await page.locator(".decision-actions").getByRole("button", { name: "Reject" }).click();
+  await page.getByRole("button", { name: "Record decision" }).click();
+  await expect(page.getByRole("heading", { name: "Human review queue" })).toBeVisible();
+  await page.reload();
+  await page.getByLabel("Queue", { exact: true }).click();
+  await page.getByRole("option", { name: "All", exact: true }).click();
+  const row = page.getByRole("row").filter({ hasText: filename });
+  await expect(row.getByText(/^rejected$/i)).toBeVisible();
+});

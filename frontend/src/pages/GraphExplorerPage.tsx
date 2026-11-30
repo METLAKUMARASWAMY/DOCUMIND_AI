@@ -22,13 +22,23 @@ import { useAuth } from "../auth/AuthContext";
 import { ErrorState } from "../components/Feedback";
 import { PageHeader } from "../components/PageHeader";
 import { StatusChip } from "../components/StatusChip";
-import { useNavigate } from "../router";
+import { Link, useLocation, useNavigate } from "../router";
+import { SupplierExplorePage } from "./SupplierExplorePage";
 import type { Citation, GraphEdge, GraphNode } from "../types/api";
 import { filterGraphProjection, truncateGraphLabel } from "../utils/graphProjection";
 
 type GraphSelection = { kind: "node"; data: GraphNode } | { kind: "edge"; data: GraphEdge } | null;
 
 export function GraphExplorerPage() {
+  const { search } = useLocation();
+  return new URLSearchParams(search).get("mode") === "document" ? (
+    <DocumentGraphExplorer />
+  ) : (
+    <SupplierExplorePage />
+  );
+}
+
+function DocumentGraphExplorer() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { user } = useAuth();
@@ -220,7 +230,14 @@ export function GraphExplorerPage() {
 
   return (
     <Box className="page-stack graph-page">
-      <PageHeader title="Knowledge graph" />
+      <PageHeader
+        title="Knowledge graph"
+        actions={
+          <Button component={Link} to="/graph">
+            Supplier Explore
+          </Button>
+        }
+      />
       <Box className="graph-query-bar surface">
         <TextField
           select

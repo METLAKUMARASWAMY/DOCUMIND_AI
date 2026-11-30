@@ -17,7 +17,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, CheckCheck, CircleAlert, RefreshCw, ShieldAlert, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { useNavigate, useParams } from "../router";
+import { useLocation, useNavigate, useParams } from "../router";
 
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
@@ -58,6 +58,8 @@ export function ReviewWorkspacePage() {
   >({});
   const document = reviewQuery.data?.document;
   const review = reviewQuery.data?.review;
+  const procurement = reviewQuery.data?.procurement_case;
+  const historyVersion = new URLSearchParams(useLocation().search).get("finding");
   const approvalPolicy = reviewQuery.data?.approval_policy;
   const canConfirmFraud = ["ADMIN", "SENIOR_REVIEWER", "COMPLIANCE_OFFICER"].includes(
     user?.role || "",
@@ -82,6 +84,9 @@ export function ReviewWorkspacePage() {
         const reauthentication = await api.reauthenticate(fraudPassword);
         return api.decideReview(reviewId, action, {
           comment,
+          procurement_finding_version: historyVersion
+            ? Number(historyVersion)
+            : procurement?.version,
           decision_rationale: fraudRationale,
           evidence_ids: selectedEvidence,
           automated_indicators_acknowledged: automatedIndicatorsAcknowledged,
@@ -101,6 +106,9 @@ export function ReviewWorkspacePage() {
         );
         return api.decideReview(reviewId, action, {
           comment,
+          procurement_finding_version: historyVersion
+            ? Number(historyVersion)
+            : procurement?.version,
           approval_reason: approvalReason,
           manual_verification_completed: manualVerification,
           confirmed_fields: values,
@@ -108,7 +116,10 @@ export function ReviewWorkspacePage() {
           evidence_ids: selectedEvidence,
         });
       }
-      return api.decideReview(reviewId, action, { comment });
+      return api.decideReview(reviewId, action, {
+        comment,
+        procurement_finding_version: historyVersion ? Number(historyVersion) : procurement?.version,
+      });
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["reviews"] });
@@ -190,7 +201,22 @@ export function ReviewWorkspacePage() {
       <PageHeader
         title={document.filename}
         subtitle={`Signed in as ${signedInRole} | ${review.reasons.length} routing reason(s) | ${unresolved === null ? "expected schema unavailable" : `${unresolved} unresolved required field(s)`}`}
-        actions={<StatusChip value={review.priority} size="medium" />}
+        actions={
+          <>
+            {procurement ? (
+              <Button
+                onClick={() =>
+                  navigate(
+                    `/graph/case/${procurement.invoice_id}?version=${encodeURIComponent(historyVersion || String(procurement.version))}`,
+                  )
+                }
+              >
+                Open case graph
+              </Button>
+            ) : null}
+            <StatusChip value={review.priority} size="medium" />
+          </>
+        }
       />
       {patch.error || decide.error ? <ErrorState error={patch.error || decide.error} /> : null}
       {approvalPolicy?.manual_override_required ? (

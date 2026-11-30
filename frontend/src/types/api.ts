@@ -348,6 +348,7 @@ export interface ApprovalPolicy {
 }
 
 export interface ReviewDecisionPayload {
+  procurement_finding_version?: number;
   comment: string;
   approval_reason?: string;
   manual_verification_completed?: boolean;
@@ -584,6 +585,7 @@ export interface AnswerDegradation {
 }
 
 export interface AskResponse {
+  procurement_case?: ProcurementLink | null;
   question_id: string;
   answer: string;
   answer_status: "supported" | "partially_supported" | "not_found" | "clarification_needed";
@@ -689,4 +691,75 @@ export interface ApiEnvelope<T> {
   case_id?: string | null;
   data: T;
   errors: unknown[];
+}
+
+export interface ProcurementLink {
+  invoice_id: string;
+  version: number;
+}
+
+export interface ProcurementRow {
+  document_id: string;
+  filename: string;
+  document_version: number;
+  page_number: number;
+  row_id: string;
+  bounding_boxes: BoundingBox[];
+  source_text: string;
+  kind: "order" | "invoice" | "receipt";
+  reference: string;
+  item: string;
+  quantity: string;
+  unit: string;
+}
+
+export interface ProcurementFinding extends ProcurementLink {
+  current_version: number;
+  versions: number[];
+  review_id: string | null;
+  state: "open" | "cleared" | "needs_review";
+  supplier_id: string;
+  purchase_order: string;
+  invoice_number: string;
+  ordered: string | null;
+  billed: string | null;
+  received: string | null;
+  excess: string | null;
+  exposure: string | null;
+  currency: string | null;
+  unit: string | null;
+  formula: string | null;
+  rule: string;
+  issues: string[];
+  rows: ProcurementRow[];
+  decisions: { status: string; comment: string; actor: string; timestamp: string }[];
+}
+
+export interface ExploreSupplier {
+  id: string;
+  name: string;
+  aliases: string[];
+  order_count: number;
+}
+
+export interface ExploreEdge {
+  document_id: string;
+  reference: string;
+  kind: "order" | "invoice" | "receipt";
+  observed_name: string;
+  evidence: (Pick<
+    Citation,
+    "filename" | "document_id" | "source_text" | "page_number" | "bounding_boxes" | "evidence_id"
+  > & {
+    document_version: number;
+  })[];
+}
+
+export interface ExploreProjection {
+  backend: string;
+  total: number;
+  suppliers?: ExploreSupplier[];
+  supplier?: ExploreSupplier;
+  orders?: { reference: string; document_count: number }[];
+  edges?: ExploreEdge[];
 }

@@ -3,8 +3,11 @@ import type {
   ApprovalPolicy,
   AskResponse,
   AuthUser,
+  ExploreProjection,
   FinanceNarrative,
   GraphProjection,
+  ProcurementFinding,
+  ProcurementLink,
   ReportRecord,
   ReviewDecisionPayload,
   ReviewQueueFilters,
@@ -271,9 +274,12 @@ export const api = {
     return apiRequest<ReviewQueueResponse>(`/reviews${query ? `?${query}` : ""}`);
   },
   review: (id: string) =>
-    apiRequest<{ review: ReviewTask; document: VisionDocument; approval_policy: ApprovalPolicy }>(
-      `/reviews/${id}`,
-    ),
+    apiRequest<{
+      review: ReviewTask;
+      document: VisionDocument;
+      approval_policy: ApprovalPolicy;
+      procurement_case?: ProcurementLink | null;
+    }>(`/reviews/${id}`),
   patchField: (
     reviewId: string,
     fieldId: string,
@@ -351,6 +357,12 @@ export const api = {
       body: JSON.stringify({ rating, comment }),
     }),
 
+  procurementCase: (id: string, version?: string) =>
+    apiRequest<ProcurementFinding>(
+      `/procurement/${encodeURIComponent(id)}${version ? `?version=${encodeURIComponent(version)}` : ""}`,
+    ),
+  exploreSuppliers: (params: URLSearchParams) =>
+    apiRequest<ExploreProjection>(`/graph/suppliers?${params}`),
   graphDocument: (id: string) => apiRequest<GraphProjection>(`/graph/document/${id}`),
   graphEntity: (id: string) =>
     apiRequest<Record<string, unknown>>(`/graph/entity/${encodeURIComponent(id)}`),

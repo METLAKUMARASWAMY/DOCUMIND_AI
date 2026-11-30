@@ -128,7 +128,7 @@ test("00093726 core-intelligence walkthrough is grounded and readable", async ({
   await expect(page.locator(".citation-row").last()).toBeVisible();
   await capture(page, "core-v4-ask-clarification.png");
 
-  await page.goto("/graph");
+  await page.goto("/graph?mode=document");
   await selectDocument(page, "Document graph", "00093726.png");
   await expect(page.locator(".graph-canvas canvas").first()).toBeVisible();
   await page.getByPlaceholder("Ask a relationship question").fill("Who made the original request?");

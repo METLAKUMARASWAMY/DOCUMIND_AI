@@ -1,0 +1,723 @@
+{
+  "toc": [
+    [
+      "STUDENT DECLARATION AND ORIGINALITY STATEMENT",
+      "h0",
+      "3"
+    ],
+    [
+      "CERTIFICATE",
+      "h1",
+      "4"
+    ],
+    [
+      "ACKNOWLEDGEMENTS",
+      "h2",
+      "5"
+    ],
+    [
+      "STRUCTURED ABSTRACT",
+      "h3",
+      "6"
+    ],
+    [
+      "PROJECT AT A GLANCE",
+      "h4",
+      "7"
+    ],
+    [
+      "TEAM CONTRIBUTIONS AND RESPONSIBLE AI-TOOL DISCLOSURE",
+      "h5",
+      "8"
+    ],
+    [
+      "TABLE OF CONTENTS",
+      "h6",
+      "10"
+    ],
+    [
+      "LIST OF FIGURES",
+      "h7",
+      "13"
+    ],
+    [
+      "LIST OF TABLES",
+      "h8",
+      "14"
+    ],
+    [
+      "LIST OF ABBREVIATIONS AND ACRONYMS",
+      "h9",
+      "15"
+    ],
+    [
+      "CHAPTER 1 PROJECT CONTEXT, PROBLEM DEFINITION AND OBJECTIVES",
+      "h10",
+      "1"
+    ],
+    [
+      "1.1 Project identity",
+      "sec11",
+      "1"
+    ],
+    [
+      "1.2 Verified problem source",
+      "sec12",
+      "1"
+    ],
+    [
+      "1.3 Stakeholders, context and baseline pain point",
+      "sec13",
+      "1"
+    ],
+    [
+      "1.4 Problem statement, mandate and goal",
+      "sec14",
+      "1"
+    ],
+    [
+      "1.5 Scope, assumptions, constraints and dependencies",
+      "sec15",
+      "2"
+    ],
+    [
+      "1.6 O1\u2013O5 objectives and success criteria",
+      "sec16",
+      "2"
+    ],
+    [
+      "1.7 Intended outcome and real-world impact",
+      "sec17",
+      "3"
+    ],
+    [
+      "1.8 Primary SDG target",
+      "sec18",
+      "3"
+    ],
+    [
+      "1.9 Resource, feasibility and ethics boundary",
+      "sec19",
+      "3"
+    ],
+    [
+      "1.10 Report organisation",
+      "sec20",
+      "3"
+    ],
+    [
+      "CHAPTER 2 LITERATURE REVIEW, EXISTING SOLUTIONS AND IDENTIFIED GAP",
+      "h21",
+      "4"
+    ],
+    [
+      "2.1 Review protocol",
+      "sec22",
+      "4"
+    ],
+    [
+      "2.2 Scientific and technical literature",
+      "sec23",
+      "4"
+    ],
+    [
+      "2.3 Industry systems and technical references",
+      "sec24",
+      "4"
+    ],
+    [
+      "2.4 Comparison against common criteria",
+      "sec25",
+      "5"
+    ],
+    [
+      "2.5 Limitations, contradictions and unresolved needs",
+      "sec26",
+      "5"
+    ],
+    [
+      "2.6 Evidence-backed gap statement",
+      "sec27",
+      "6"
+    ],
+    [
+      "2.7 Baseline, contribution and expected value",
+      "sec28",
+      "6"
+    ],
+    [
+      "2.8 Consequences for requirements and validation",
+      "sec29",
+      "6"
+    ],
+    [
+      "CHAPTER 3 REQUIREMENTS SPECIFICATION AND ACCEPTANCE CRITERIA",
+      "h30",
+      "7"
+    ],
+    [
+      "3.1 Users, scenarios and environment",
+      "sec31",
+      "7"
+    ],
+    [
+      "3.2 Functional requirements and objective links",
+      "sec32",
+      "7"
+    ],
+    [
+      "3.3 Quality-attribute requirements",
+      "sec33",
+      "8"
+    ],
+    [
+      "3.4 Data requirements",
+      "sec34",
+      "8"
+    ],
+    [
+      "3.5 External interfaces and compatibility",
+      "sec35",
+      "8"
+    ],
+    [
+      "3.6 Security and abuse requirements",
+      "sec36",
+      "9"
+    ],
+    [
+      "3.7 AI/model requirements",
+      "sec37",
+      "9"
+    ],
+    [
+      "3.8 Deployment and operational requirements",
+      "sec38",
+      "9"
+    ],
+    [
+      "3.9 Acceptance matrix and waivers",
+      "sec39",
+      "9"
+    ],
+    [
+      "CHAPTER 4 SYSTEM ARCHITECTURE, DATA DESIGN AND ENGINEERING DECISIONS",
+      "h40",
+      "10"
+    ],
+    [
+      "4.1 Alternatives and decision criteria",
+      "sec41",
+      "10"
+    ],
+    [
+      "4.2 Context view and trust boundaries",
+      "sec42",
+      "10"
+    ],
+    [
+      "4.3 Components, responsibilities and ownership",
+      "sec43",
+      "11"
+    ],
+    [
+      "4.4 Interfaces, errors and versioning",
+      "sec44",
+      "11"
+    ],
+    [
+      "4.5 Data architecture and lifecycle",
+      "sec45",
+      "12"
+    ],
+    [
+      "4.6 AI architecture and human oversight",
+      "sec46",
+      "12"
+    ],
+    [
+      "4.7 Security architecture",
+      "sec47",
+      "14"
+    ],
+    [
+      "4.8 Deployment, capacity and recovery",
+      "sec48",
+      "14"
+    ],
+    [
+      "4.9 Specified versus built changes",
+      "sec49",
+      "14"
+    ],
+    [
+      "CHAPTER 5 SYSTEM IMPLEMENTATION, INTEGRATION AND DEPLOYMENT",
+      "h50",
+      "15"
+    ],
+    [
+      "5.1 Repository and objective-to-module map",
+      "sec51",
+      "15"
+    ],
+    [
+      "5.2 Frontend and interaction states",
+      "sec52",
+      "15"
+    ],
+    [
+      "5.3 Backend, domain logic and integration",
+      "sec53",
+      "17"
+    ],
+    [
+      "5.4 Data pipelines, migrations and quality controls",
+      "sec54",
+      "17"
+    ],
+    [
+      "5.5 AI/model implementation and experiment control",
+      "sec55",
+      "18"
+    ],
+    [
+      "5.6 Security controls and configuration",
+      "sec56",
+      "19"
+    ],
+    [
+      "5.7 Build, dependencies, licences and CI",
+      "sec57",
+      "19"
+    ],
+    [
+      "5.8 Environment, deployment and rollback",
+      "sec58",
+      "20"
+    ],
+    [
+      "5.9 Integrated release and known limitations",
+      "sec59",
+      "20"
+    ],
+    [
+      "CHAPTER 6 VERIFICATION, VALIDATION, SECURITY AND OPERATIONAL RELIABILITY",
+      "h60",
+      "21"
+    ],
+    [
+      "6.1 Strategy, environments, fixtures and traceability",
+      "sec61",
+      "21"
+    ],
+    [
+      "6.2 Unit and component tests",
+      "sec62",
+      "21"
+    ],
+    [
+      "6.3 API, integration and end-to-end tests",
+      "sec63",
+      "22"
+    ],
+    [
+      "6.4 Data-quality and model evaluation",
+      "sec64",
+      "22"
+    ],
+    [
+      "6.5 Performance, load and resources",
+      "sec65",
+      "22"
+    ],
+    [
+      "6.6 Security, privacy and abuse tests",
+      "sec66",
+      "23"
+    ],
+    [
+      "6.7 Reliability, timeout, recovery and rollback",
+      "sec67",
+      "23"
+    ],
+    [
+      "6.8 Accessibility, usability and user acceptance",
+      "sec68",
+      "24"
+    ],
+    [
+      "6.9 Defects, waivers and residual risks",
+      "sec69",
+      "24"
+    ],
+    [
+      "CHAPTER 7 RESULTS, PERFORMANCE EVALUATION AND DISCUSSION",
+      "h70",
+      "25"
+    ],
+    [
+      "7.1 Integrated release and evaluation context",
+      "sec71",
+      "25"
+    ],
+    [
+      "7.2 Functional acceptance by objective",
+      "sec72",
+      "25"
+    ],
+    [
+      "7.3 Quality-attribute results",
+      "sec73",
+      "26"
+    ],
+    [
+      "7.4 Data/model results and baseline comparison",
+      "sec74",
+      "26"
+    ],
+    [
+      "7.5 User/stakeholder evaluation",
+      "sec75",
+      "27"
+    ],
+    [
+      "7.6 Failure cases, sensitivity and error analysis",
+      "sec76",
+      "27"
+    ],
+    [
+      "7.7 Cost, capacity and operating limits",
+      "sec77",
+      "29"
+    ],
+    [
+      "7.8 Discussion and remaining uncertainty",
+      "sec78",
+      "29"
+    ],
+    [
+      "CHAPTER 8 OUTCOMES, IMPACT, SUSTAINABILITY AND FEASIBILITY",
+      "h79",
+      "30"
+    ],
+    [
+      "8.1 Planned versus achieved technical outcome",
+      "sec80",
+      "30"
+    ],
+    [
+      "8.2 Stakeholder outcome within the validation boundary",
+      "sec81",
+      "30"
+    ],
+    [
+      "8.3 Intended versus demonstrated impact",
+      "sec82",
+      "30"
+    ],
+    [
+      "8.4 SDG measurement and limitation",
+      "sec83",
+      "30"
+    ],
+    [
+      "8.5 Safety, privacy, accessibility and inclusion",
+      "sec84",
+      "31"
+    ],
+    [
+      "8.6 Techno-economic feasibility",
+      "sec85",
+      "31"
+    ],
+    [
+      "8.7 Sustainability and lifecycle",
+      "sec86",
+      "31"
+    ],
+    [
+      "8.8 Pathway to full deployment",
+      "sec87",
+      "31"
+    ],
+    [
+      "CHAPTER 9 PROJECT EXECUTION, REVIEW-GATE CLOSURE AND TEAM CONTRIBUTIONS",
+      "h88",
+      "32"
+    ],
+    [
+      "9.1 Two-semester milestone synthesis",
+      "sec89",
+      "32"
+    ],
+    [
+      "9.2 G0, R1, PDR, CDR and final defence",
+      "sec90",
+      "32"
+    ],
+    [
+      "9.3 Risks, issues and change decisions",
+      "sec91",
+      "32"
+    ],
+    [
+      "9.4 Evidence and configuration management",
+      "sec92",
+      "33"
+    ],
+    [
+      "9.5 Team organisation and individual contribution",
+      "sec93",
+      "33"
+    ],
+    [
+      "9.6 Professional, legal, licence and AI responsibilities",
+      "sec94",
+      "33"
+    ],
+    [
+      "9.7 Dissemination, intellectual property and engagement",
+      "sec95",
+      "33"
+    ],
+    [
+      "CHAPTER 10 CONCLUSIONS, CONTRIBUTIONS, LIMITATIONS AND FUTURE WORK",
+      "h96",
+      "34"
+    ],
+    [
+      "10.1 Mandate-level conclusion",
+      "sec97",
+      "34"
+    ],
+    [
+      "10.2 O1\u2013O5 conclusion and final status",
+      "sec98",
+      "34"
+    ],
+    [
+      "10.3 Original engineering contribution",
+      "sec99",
+      "34"
+    ],
+    [
+      "10.4 Limitations and residual risks",
+      "sec100",
+      "35"
+    ],
+    [
+      "10.5 Recommendations",
+      "sec101",
+      "35"
+    ],
+    [
+      "10.6 Prioritised and feasible next work",
+      "sec102",
+      "35"
+    ],
+    [
+      "REFERENCES",
+      "h103",
+      "36"
+    ],
+    [
+      "PROJECT EVIDENCE REFERENCES",
+      "h104",
+      "38"
+    ],
+    [
+      "APPENDIX A \u2013 EVIDENCE FIELDS AND ANSWER STATES",
+      "h105",
+      "39"
+    ],
+    [
+      "APPENDIX B \u2013 SOFTWARE INTERFACES AND OPERATIONAL GUIDE",
+      "h106",
+      "40"
+    ],
+    [
+      "APPENDIX C \u2013 EVALUATION AND VERIFICATION RECORD",
+      "h107",
+      "41"
+    ]
+  ],
+  "fig": [
+    [
+      "Figure 1. Application components and optional service boundaries.",
+      "fig0",
+      "11"
+    ],
+    [
+      "Figure 2. Evidence-centred logical data relationships.",
+      "fig1",
+      "12"
+    ],
+    [
+      "Figure 3. Document library with document states and extraction metadata.",
+      "fig2",
+      "16"
+    ],
+    [
+      "Figure 4. Source viewer with independent evidence overlays and structured fields.",
+      "fig3",
+      "16"
+    ],
+    [
+      "Figure 5. Processing and evidence-publication sequence with review and failure branches.",
+      "fig4",
+      "17"
+    ],
+    [
+      "Figure 6. Ask Documents answer with source citation and runtime disclosure.",
+      "fig5",
+      "18"
+    ],
+    [
+      "Figure 7. Human review workspace with evidence and controlled decision actions.",
+      "fig6",
+      "19"
+    ],
+    [
+      "Figure 8. Ambiguous question routed to clarification instead of an unsupported safety verdict.",
+      "fig7",
+      "24"
+    ],
+    [
+      "Figure 9. Graph explorer and source-backed relationship path for a business-form document.",
+      "fig8",
+      "27"
+    ]
+  ],
+  "tab": [
+    [
+      "Table 1. Team members and contribution verification",
+      "tab0",
+      "8"
+    ],
+    [
+      "Table 2. Responsible AI-tool use and verification",
+      "tab1",
+      "9"
+    ],
+    [
+      "Table 3. Scope and accountability boundary",
+      "tab2",
+      "2"
+    ],
+    [
+      "Table 4. Objectives and measurable closure criteria",
+      "tab3",
+      "2"
+    ],
+    [
+      "Table 5. Technical alternatives and consequences",
+      "tab4",
+      "5"
+    ],
+    [
+      "Table 6. Review-to-design implications",
+      "tab5",
+      "6"
+    ],
+    [
+      "Table 7. Functional acceptance contract",
+      "tab6",
+      "7"
+    ],
+    [
+      "Table 8. Quality and operational acceptance boundary",
+      "tab7",
+      "8"
+    ],
+    [
+      "Table 9. Reconstructed architecture decisions",
+      "tab8",
+      "10"
+    ],
+    [
+      "Table 10. Deployment profiles and responsibilities",
+      "tab9",
+      "14"
+    ],
+    [
+      "Table 11. Implementation map",
+      "tab10",
+      "15"
+    ],
+    [
+      "Table 12. Release evidence and unresolved operating limits",
+      "tab11",
+      "20"
+    ],
+    [
+      "Table 13. Verification layers and evidence sources",
+      "tab12",
+      "21"
+    ],
+    [
+      "Table 14. Threat-to-control verification map",
+      "tab13",
+      "23"
+    ],
+    [
+      "Table 15. Objective-level results and limitations",
+      "tab14",
+      "25"
+    ],
+    [
+      "Table 16. Retained test and runtime measurements",
+      "tab15",
+      "26"
+    ],
+    [
+      "Table 17. Retained question-level answer outcomes",
+      "tab16",
+      "28"
+    ],
+    [
+      "Table 18. Cost and capacity factors",
+      "tab17",
+      "29"
+    ],
+    [
+      "Table 19. Outcome and impact assessment",
+      "tab18",
+      "30"
+    ],
+    [
+      "Table 20. Gate evidence and institutional status",
+      "tab19",
+      "32"
+    ],
+    [
+      "Table 21. Final objective closure",
+      "tab20",
+      "34"
+    ],
+    [
+      "Table 22. Next-work acceptance gates",
+      "tab21",
+      "35"
+    ],
+    [
+      "Table 23. Primary project evidence catalogue",
+      "tab22",
+      "38"
+    ],
+    [
+      "Table 24. Evidence and lifecycle register",
+      "tab23",
+      "39"
+    ],
+    [
+      "Table 25. Interface and operation inventory",
+      "tab24",
+      "40"
+    ],
+    [
+      "Table 26. Reproducibility record",
+      "tab25",
+      "41"
+    ]
+  ]
+}

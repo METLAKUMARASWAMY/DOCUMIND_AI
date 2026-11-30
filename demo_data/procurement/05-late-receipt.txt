@@ -1,0 +1,6 @@
+GOODS RECEIPT
+Supplier: Indigo Parts Limited
+Supplier ID: SUP-174
+Purchase Order Number: PO-8172
+Receipt Number: GR-C
+Item: AX-100 | Quantity: 20 | Unit: units

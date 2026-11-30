@@ -226,7 +226,7 @@ class RetrievalMixin:
         }
         query_tokens = {
             token
-            for token in re.findall(r"[a-z0-9]+", question.lower())
+            for token in re.findall(r"[^\W_]+", question.casefold())
             if len(token) >= 3 and token not in stopwords
         }
         text_tokens = set(re.findall(r"[a-z0-9]+", text.lower()))
@@ -636,7 +636,7 @@ class RetrievalMixin:
     def _field_matches(
         self, question: str, documents: list[VisionDocumentRecord]
     ) -> list[ExtractedVisionField]:
-        question_tokens = set(re.findall(r"[a-z0-9_]+", question))
+        question_tokens = set(re.findall(r"\w+", question.casefold()))
         # Function words carry no topic, but they are shared by almost every
         # field name, so counting them made unrelated fields "match": asked for
         # a VAT registration number, the lookup returned notice_to_the_other_party
@@ -744,6 +744,7 @@ class RetrievalMixin:
             "total_amount": ("total amount", "grand total", "amount due", " total"),
             "currency": ("currency",),
             "payment_terms": ("payment terms",),
+            "delivery_location": ("delivery location",),
             "effective_date": ("effective date",),
             "date": ("date", "transmission date"),
             "sample_number": ("sample number", "sample no", "sample id"),
@@ -777,6 +778,8 @@ class RetrievalMixin:
     def _logical_requested_field(self, question: str) -> str | None:
         lower = question.lower()
         terms = (
+            ("delivery_location", ("delivery location",)),
+            ("payment_terms", ("payment terms",)),
             ("sample_number", ("sample number", "sample no", "sample id")),
             (
                 "product_type",
@@ -818,6 +821,8 @@ class RetrievalMixin:
         if logical is None:
             return []
         value_patterns: dict[str, str] = {
+            "delivery_location": r"(?i)^delivery\s+location\s*[:#=-]\s*(\S.*)$",
+            "payment_terms": r"(?i)^payment\s+terms\s*[:#=-]\s*(\S.*)$",
             "fax_number": r"(?i)\b(?:fax|facsimile|telefax)(?:\s+(?:no\.?|number))?\s*[:#=-]?\s*((?:\+?\d[\d()./ -]{6,}\d))",
             "phone_number": r"(?i)\b(?:phone|telephone|tel|contact\s+number)(?:\s+(?:no\.?|number))?\s*[:#=-]?\s*((?:\+?\d[\d()./ -]{6,}\d))",
             "client_number": r"(?i)\b(?:client)(?:\s+(?:no\.?|number))?\s*[:#=-]?\s*([A-Z0-9][A-Z0-9._/-]{2,39})",
@@ -947,7 +952,7 @@ class RetrievalMixin:
     def _question_content_tokens(self, question: str) -> set[str]:
         return {
             token
-            for token in re.findall(r"[a-z0-9]+", question.lower())
+            for token in re.findall(r"[^\W_]+", question.casefold())
             if len(token) >= 3 and token not in self.question_stopwords
         }
 
@@ -957,7 +962,7 @@ class RetrievalMixin:
         retained = []
         matched_tokens: set[str] = set()
         for hit in hits:
-            chunk_tokens = set(re.findall(r"[a-z0-9]+", hit.chunk.text.lower()))
+            chunk_tokens = set(re.findall(r"[^\W_]+", hit.chunk.text.casefold()))
             overlap = query_tokens & chunk_tokens
             if hit.score < 0.12:
                 continue
@@ -990,9 +995,9 @@ class RetrievalMixin:
         query_tokens = self._question_content_tokens(question)
         if not query_tokens:
             return True
-        answer_tokens = set(re.findall(r"[a-z0-9]+", response.answer.lower()))
+        answer_tokens = set(re.findall(r"[^\W_]+", response.answer.casefold()))
         for citation in response.citations:
-            answer_tokens |= set(re.findall(r"[a-z0-9]+", (citation.source_text or "").lower()))
+            answer_tokens |= set(re.findall(r"[^\W_]+", (citation.source_text or "").casefold()))
         matched = query_tokens & answer_tokens
         if not matched:
             return False
@@ -1026,10 +1031,10 @@ class RetrievalMixin:
         vocabulary: set[str] = set()
         for document in documents:
             for field in document.extracted_fields:
-                vocabulary |= set(re.findall(r"[a-z0-9]+", field.name.lower()))
-                vocabulary |= set(re.findall(r"[a-z0-9]+", str(field.value).lower()))
+                vocabulary |= set(re.findall(r"[^\W_]+", field.name.casefold()))
+                vocabulary |= set(re.findall(r"[^\W_]+", str(field.value).casefold()))
             for chunk in document.evidence_chunks:
-                vocabulary |= set(re.findall(r"[a-z0-9]+", chunk.text.lower()))
+                vocabulary |= set(re.findall(r"[^\W_]+", chunk.text.casefold()))
         absent = {token for token in query_tokens if token not in vocabulary}
         if len(absent) < 2 or len(absent) == len(query_tokens):
             # One unmatched word is usually phrasing ("which vendor *issued*
@@ -1064,8 +1069,7 @@ class RetrievalMixin:
             # Nothing distinctive was asked; the score filter alone governs.
             return "full"
         if not matched_tokens:
-            # Retained purely on dense similarity by an advanced embedding model.
-            return "full"
+            return "insufficient"
         coverage = len(matched_tokens) / len(query_tokens)
         if coverage < self.semantic_coverage_threshold:
             return "insufficient"
@@ -1099,5 +1103,5 @@ class RetrievalMixin:
         query_tokens = self._question_content_tokens(question)
         matched: set[str] = set()
         for hit in hits:
-            matched |= query_tokens & set(re.findall(r"[a-z0-9]+", hit.chunk.text.lower()))
+            matched |= query_tokens & set(re.findall(r"[^\W_]+", hit.chunk.text.casefold()))
         return matched

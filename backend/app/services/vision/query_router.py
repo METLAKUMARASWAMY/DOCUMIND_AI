@@ -20,6 +20,34 @@ def _boundary_pattern(terms: tuple[str, ...]) -> re.Pattern[str]:
     return re.compile(rf"(?<![\w-])(?:{alternatives})(?![\w-])")
 
 
+# Resolve single-field business questions before routing. Full matches preserve
+# qualifiers and additional requests for the normal evidence pipeline.
+_FIELD_QUESTION_PATTERNS = (
+    (
+        re.compile(
+            r"how (?:long|many days) (?:does|do) (?:the )?(?:buyer|customer|purchaser|we) "
+            r"have to (?:pay|(?:settle|pay) (?:the |an? )?(?:bill|invoice))"
+        ),
+        "What are the payment terms?",
+    ),
+    (
+        re.compile(
+            r"where (?:should|must) (?:the )?(?:shipment|goods|order|items) "
+            r"be (?:sent|shipped|delivered)"
+        ),
+        "What is the delivery location?",
+    ),
+)
+
+
+def normalize_field_question(question: str) -> str:
+    normalized = " ".join(question.casefold().rstrip("?!. ").split())
+    for pattern, canonical in _FIELD_QUESTION_PATTERNS:
+        if pattern.fullmatch(normalized):
+            return canonical
+    return question
+
+
 class VisionQueryRouter:
     """Routes a natural-language question to an evidence handler.
 
@@ -46,6 +74,7 @@ class VisionQueryRouter:
         "currency",
         "customer",
         "due date",
+        "delivery location",
         "effective date",
         "email",
         "expiry date",

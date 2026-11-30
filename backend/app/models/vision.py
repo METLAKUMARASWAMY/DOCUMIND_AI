@@ -740,6 +740,7 @@ class VisionRuleOverrideRequest(BaseModel):
 
 
 class VisionReviewDecisionRequest(BaseModel):
+    procurement_finding_version: int | None = Field(default=None, ge=1)
     decision: VisionProcessingStatus
     comment: str = ""
     approval_reason: str = ""
@@ -885,6 +886,7 @@ class VisionAnswerDegradation(BaseModel):
 
 
 class VisionAskResponse(BaseModel):
+    procurement_case: dict[str, Any] | None = None
     question_id: str | None = None
     answer: str
     answer_status: str

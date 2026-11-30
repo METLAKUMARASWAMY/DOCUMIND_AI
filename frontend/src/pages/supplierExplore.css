@@ -1,0 +1,51 @@
+.supplier-search,
+.supplier-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.supplier-search,
+.supplier-panel {
+  padding: 1rem;
+}
+
+.supplier-search .MuiTextField-root {
+  flex: 1 1 15rem;
+}
+
+.supplier-panel {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.7rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.supplier-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.supplier-document {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #94a3b866;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 800px) {
+  .supplier-branch-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.supplier-actions .MuiButton-root[aria-current="true"] {
+  background-color: #e5eef3;
+  border-color: #15364e;
+  color: #15364e;
+}

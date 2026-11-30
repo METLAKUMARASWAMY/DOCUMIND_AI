@@ -1,0 +1,19 @@
+{
+  "pdf_pages": 57,
+  "maximum_pages_exclusive": 60,
+  "front_matter_pages": 15,
+  "chapters": 10,
+  "appendices": 3,
+  "figures": 9,
+  "captioned_tables": 26,
+  "pdf_bookmarks": 113,
+  "pdf_links": 170,
+  "verified_index_page_fields": 143,
+  "a4_pages_verified": true,
+  "arabic_page_sections_verified": true,
+  "margins_verified": true,
+  "empty_or_short_spill_pages": 0,
+  "source_commit": "dd9f588f62272bbcc3d0b3c983602136789bcb28",
+  "full_application_tests_rerun_for_report": false,
+  "verification_date": "2026-11-29"
+}

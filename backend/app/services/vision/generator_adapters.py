@@ -390,11 +390,14 @@ def validate_grounded_output(text: str, evidence: list[dict[str, Any]]) -> dict[
         raise GroundedGeneratorError("Generator cited evidence that was not supplied")
     if status != "not_found" and (not answer or not citation_ids):
         raise GroundedGeneratorError("Supported generator answer omitted text or citations")
-    evidence_text = " ".join(str(item.get("text", "")) for item in evidence)
+    selected_ids = set(citation_ids)
+    evidence_text = " ".join(
+        str(item.get("text", "")) for item in evidence if str(item["id"]) in selected_ids
+    )
     answer_numbers = set(re.findall(r"(?<!\w)-?\d+(?:[.,]\d+)?", answer))
     evidence_numbers = set(re.findall(r"(?<!\w)-?\d+(?:[.,]\d+)?", evidence_text))
     if not answer_numbers.issubset(evidence_numbers):
-        raise GroundedGeneratorError("Generator introduced a number absent from evidence")
+        raise GroundedGeneratorError("Generator introduced a number absent from its cited evidence")
     return {
         "answer": answer,
         "answer_status": status,
